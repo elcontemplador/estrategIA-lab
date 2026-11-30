@@ -27,6 +27,8 @@ fuente activa. No se deben copiar cambios directamente a esa rama.
 
 ## Proyectos enlazados
 
+- [¿Quién gobierna la IA en Europa?](docs/atlas-ia-ue/index.html) permite comparar los 27 Estados de la UE a partir de fuentes oficiales. Incluye el [mapa en PNG](docs/atlas-ia-ue/Mapa_gobernanza_IA_UE27.png).
+
 - [La legislatura de la inteligencia artificial](docs/legislatura-ia/index.html) reúne los cinco principios del número 165, la infografía original y preguntas para hacer balance de las decisiones de gobierno.
 
 - Entre programas: comparación de propuestas electorales con referencias a las fuentes y dosier de IA: https://entre-programas-29n.elcontemplador.chatgpt.site/
