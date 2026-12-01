@@ -251,9 +251,7 @@ function openMapCountry(code, fromPointer) {
     el("map-notice").hidden = false;
     el("announce").textContent = el("map-notice").textContent + " Se muestran los " + cards.length + " países.";
   }
-  if (fromPointer && matchMedia("(max-width:590px)").matches) {
-    showCountryPanel();
-  }
+  if (fromPointer) showCountryPanel();
 }
 
 
@@ -543,10 +541,10 @@ function readLocation(event){
 }
 addEventListener("hashchange",readLocation);
 const linkedCountry = new URLSearchParams(location.hash.slice(1)).get("pais");
+const navigationType = performance.getEntriesByType?.("navigation")[0]?.type;
 readLocation();document.documentElement.classList.remove("sin-js");
 if (linkedCountry === active && !dirOpen && !comparing &&
-    matchMedia("(max-width:590px)").matches &&
-    performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    navigationType !== "back_forward" && navigationType !== "reload") {
   addEventListener("pageshow", () => requestAnimationFrame(showCountryPanel), {once:true});
 }
 </script></body></html>
