@@ -237,6 +237,11 @@ function showMapTip(code) {
   tip.style.top = Math.max(3, Math.min(above >= 3 ? above : anchor.bottom - bounds.top + 4, box.clientHeight - tip.offsetHeight - 3)) + "px";
 }
 
+function showCountryPanel() {
+  if (dirOpen || comparing || !matchMedia("(max-width:590px)").matches) return;
+  el("panel").scrollIntoView({block:"start"});
+  el("country").focus({preventScroll:true});
+}
 function openMapCountry(code, fromPointer) {
   const cleared = filter && byCode.get(code).grupo !== filter;
   if (cleared) filter = null;
@@ -247,8 +252,7 @@ function openMapCountry(code, fromPointer) {
     el("announce").textContent = el("map-notice").textContent + " Se muestran los " + cards.length + " países.";
   }
   if (fromPointer && matchMedia("(max-width:590px)").matches) {
-    el("panel").scrollIntoView({block:"start"});
-    el("country").focus({preventScroll:true});
+    showCountryPanel();
   }
 }
 
@@ -335,12 +339,15 @@ function currentQuery(){
   if(filter) query.set("grupo",filter);
   return query;
 }
-function save(){
+function save(addToHistory = false){
   clearTimeout(hashTimer);
   const desired="#"+currentQuery();
   if(location.hash===desired) return;
-  try{history.replaceState(null,"",desired)}catch{}
-  if(location.hash!==desired) hashTimer=setTimeout(save,400);
+  try{
+    if(addToHistory) history.pushState(null,"",desired);
+    else history.replaceState(history.state,"",desired);
+  }catch{}
+  if(location.hash!==desired) hashTimer=setTimeout(()=>save(addToHistory),400);
 }
 let shareTimer,shareTrigger;
 const closeManual=()=>{el("shareManual").hidden=true;shareTrigger?.focus()};
@@ -364,7 +371,7 @@ for(const button of document.querySelectorAll("[data-share]")){
     }
   };
 }
-function render() {
+function render(addToHistory = false) {
   const current = byCode.get(active);
   const subset = list();
   el("shareManual").hidden=true;
@@ -396,7 +403,7 @@ function render() {
       shape.classList.toggle("muted", !!filter && byCode.get(shape.dataset.p).grupo !== filter);
     }
   }
-  save();
+  save(addToHistory);
 }
 function choose(code) {
   active = code;
@@ -457,27 +464,31 @@ function move(delta) {
 }
 el("prev").onclick = () => move(-1);
 el("next").onclick = () => move(1);
-function openComparison() {
+function openComparison(fromCard) {
   if (comparing) return;
+  if (!dirOpen) {
+    try { history.replaceState({...history.state, returnToCard:fromCard ? active : null}, ""); } catch {}
+  }
   dirOpen=false;
   if (active === second) second = first;
   first = active;
   if (first === second) second = first === "PL" ? "ES" : "PL";
   comparing = true;
-  render();
+  render(true);
 }
-el("compareCurrent").onclick = () => { openComparison(); el("left").focus(); };
-el("compTab").onclick = openComparison;
+el("compareCurrent").onclick = () => { openComparison(true); el("left").focus(); };
+el("compTab").onclick = () => openComparison(false);
 el("mapTab").onclick = () => {
   if (!comparing && !dirOpen) return;
   if (comparing) active = first;
   dirOpen=false;
   if (filter && byCode.get(active).grupo !== filter) filter = null;
   comparing = false;
-  render();
+  render(true);
 };
 el("directoryTab").onclick=()=>{
-  comparing=false;dirOpen=true;render();
+  if(dirOpen) return;
+  comparing=false;dirOpen=true;render(true);
 };
 function swapCountries(){
   [first,second]=[second,first];
@@ -509,7 +520,7 @@ document.querySelector(".skip").onclick = event => {
   event.preventDefault();
   el(dirOpen ? "directoryTab" : comparing ? "compTab" : "mapTab").focus();
 };
-function readLocation(){
+function readLocation(event){
   clearTimeout(hashTimer);
 
   const query=new URLSearchParams(location.hash.slice(1));
@@ -528,7 +539,14 @@ function readLocation(){
   filter = !dirOpen && !comparing && groupButtons.some(b => b.dataset.filter === requestedGroup) ? requestedGroup : null;
   if (filter && byCode.get(active).grupo !== filter) active = list()[0].iso;
   render();
+  if (event && history.state?.returnToCard === active) requestAnimationFrame(showCountryPanel);
 }
 addEventListener("hashchange",readLocation);
+const linkedCountry = new URLSearchParams(location.hash.slice(1)).get("pais");
 readLocation();document.documentElement.classList.remove("sin-js");
+if (linkedCountry === active && !dirOpen && !comparing &&
+    matchMedia("(max-width:590px)").matches &&
+    performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  addEventListener("pageshow", () => requestAnimationFrame(showCountryPanel), {once:true});
+}
 </script></body></html>

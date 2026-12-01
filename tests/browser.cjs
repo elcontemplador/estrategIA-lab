@@ -236,6 +236,22 @@ async function main() {
       await page.keyboard.press('Escape');
     }
     check(errors.length === 0, `JavaScript errors: ${errors.join('; ')}`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + 'atlas-ia-ue/#pais=MT');
+    const maltaVisible = () => {
+      const country = document.querySelector('#activeCard h3');
+      if (!country || country.textContent !== 'Malta' || country.closest('[hidden]')) return false;
+      const bounds = country.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight;
+    };
+    await page.waitForFunction(maltaVisible);
+    await page.locator('#compareCurrent').click();
+    await page.locator('#right').selectOption('FR');
+    await page.goBack();
+    await page.waitForFunction(maltaVisible);
+    await page.goForward();
+    await page.locator('#comparison').waitFor();
+    check(await page.locator('#left').inputValue() === 'MT' && await page.locator('#right').inputValue() === 'FR', 'Atlas restores the compared countries after Back and Forward');
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     const plain = await nojs.newPage();
     await plain.goto(base);
