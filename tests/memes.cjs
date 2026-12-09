@@ -21,8 +21,9 @@ async function main(){
  await page.goto(base);await page.waitForSelector('#archive-filters:visible');
  check(await page.locator('#gallery .meme-card:visible').count()===18,'Initial gallery loads 18 pieces');
  check(await page.locator('#gallery .meme-card').count()===catalog.items.length,'Every included piece exists in server-rendered gallery');
- check(await page.locator('#result-count').innerText()==='192 memes','Correct reconciled count');
- const ids=new Set(catalog.items.map(x=>x.id));check(ids.size===192,'Unique catalogue IDs');
+ check(await page.locator('#result-count').innerText()==='193 memes','Correct reconciled count');
+ const ids=new Set(catalog.items.map(x=>x.id));check(ids.size===193,'Unique catalogue IDs');
+ check((await page.locator('#gallery .meme-card:visible').evaluateAll(els=>els.slice(0,3).map(e=>e.dataset.id))).join(',')==='167-01,166-01,165-01','Issue 166 sits between 167 and 165');
  for(const excluded of ['080-03','087-02','102-02','126-02','127-02'])check(!ids.has(excluded),`Sponsor image excluded: ${excluded}`);
  for(const width of [320,390,768,1024,1440]){
   await page.setViewportSize({width,height:900});await page.goto(base);await page.waitForSelector('#archive-filters:visible');
@@ -69,10 +70,12 @@ async function main(){
  check(await page.locator('#gallery .meme-card:visible').count()===1,'Exact issue-number search');
  await page.locator('#query').fill('#167');await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='1 meme encontrado'&&!document.querySelector('#meme-167-01').hidden);
  check(await page.locator('#gallery .meme-card:visible').getAttribute('data-id')==='167-01','New issue 167 is searchable');
+ await page.locator('#query').fill('#166');await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='1 meme encontrado'&&!document.querySelector('#meme-166-01').hidden);
+ check(await page.locator('#gallery .meme-card:visible').getAttribute('data-id')==='166-01','Backfilled issue 166 is searchable');
  check(catalog.cutoffIssue===167&&catalog.cutoffDate==='2026-12-09','Archive cutoff matches publication of issue 167');
  check(await page.locator('.scope-label').innerText()==='Números 1–167 · Imágenes completas, sin recortes','Visible issue range updated');
  check((await page.locator('#sobre-el-archivo').innerText()).includes('9 de diciembre de 2026'),'Visible cutoff date updated');
- check((await page.locator('#sobre-el-archivo').innerText()).includes('192 piezas de 162 números'),'Archive reports represented issues accurately');
+ check((await page.locator('#sobre-el-archivo').innerText()).includes('193 piezas de 163 números'),'Archive reports represented issues accurately');
  await page.locator('#query').fill('estrategIA 2');await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='2 memes encontrados');
  check(await page.locator('#gallery .meme-card:visible').count()===2,'Multiple memes in one issue');
  await page.locator('#reset').click();await page.locator('#theme').selectOption('politica');await page.locator('#year').selectOption('2026');
@@ -93,21 +96,25 @@ async function main(){
  check((await page.locator('.context-block').innerText()).includes('firma digital'),'New meme explains the technical reference');
  check(await page.locator('.detail-actions a.button').getAttribute('href')==='https://estrategiabyaleph.substack.com/p/estrategia-167-criptografia-en-tiempos','New meme links to its published issue');
  await page.locator('.transcription summary').click();check((await page.locator('#transcript').innerText()).includes('once años de garantía.'),'The two-panel transcript includes the punchline');
+ await page.goto(base+'166-01/');
+ check(await page.locator('time').first().getAttribute('datetime')==='2026-12-02','Issue 166 retains its original publication date');
+ check(await page.locator('.detail-actions a.button').getAttribute('href')==='https://estrategiabyaleph.substack.com/p/estrategia-166-necesitamos-ministros','Issue 166 links to its archived newsletter');
+ await page.locator('.transcription summary').click();check((await page.locator('#transcript').innerText()).includes('Estamos estudiando la convocatoria de una plaza.'),'Issue 166 retains the punchline');
  await page.goto(base+'158-01/');await page.locator('#enlarge').click();check(await page.locator('#lightbox').evaluate(d=>d.open),'Accessible zoom dialog opens');
  await page.keyboard.press('Escape');check(!await page.locator('#lightbox').evaluate(d=>d.open),'Escape closes zoom');check(await page.locator('#enlarge').evaluate(e=>e===document.activeElement),'Zoom restores keyboard focus');
  await page.locator('.transcription summary').click();check((await page.locator('#transcript').innerText()).includes('comisión'),'Image transcription available');
  await page.locator('#copy-link').click();await page.waitForFunction(()=>document.getElementById('copy-status').textContent.length>0);check((await page.locator('#copy-status').innerText()).length>0,'Copy link reports result or accessible fallback');
  check((await page.locator('a.button').getAttribute('href')).includes('/p/estrategia-158-'),'Detail links to the original issue');
- for(const route of ['', '167-01/','158-01/','002-02/','034-01/','098-02/','135-01/']){
+ for(const route of ['', '167-01/','166-01/','158-01/','002-02/','034-01/','098-02/','135-01/']){
   for(const width of [390,1440]){
    await page.setViewportSize({width,height:1000});await page.goto(base+route);await page.waitForLoadState('networkidle');
    check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No overflow ${route||'gallery'} at ${width}`);
    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
    fs.writeFileSync(path.join(output,`axe-${route.replace('/','')||'gallery'}-${width}.json`),JSON.stringify(axe.violations,null,2));
    check(axe.violations.length===0,`Axe accessibility ${route||'gallery'} at ${width}: ${axe.violations.map(v=>v.id).join(',')}`);
-   if(route==='167-01/'){
+   if(route==='167-01/'||route==='166-01/'){
     await page.locator('.detail-art img').evaluate(img=>img.decode());
-    await page.screenshot({path:path.join(output,`issue-167-${width}.png`),fullPage:true});
+    await page.screenshot({path:path.join(output,`issue-${route.slice(0,3)}-${width}.png`),fullPage:true});
    }
   }
  }
@@ -121,7 +128,7 @@ async function main(){
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Detail mobile fit: '+item.id);
  }
  const plain=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),plainPage=await plain.newPage();await plainPage.goto(base);
- check(await plainPage.locator('#gallery .meme-card:visible').count()===192,'Complete archive works without JavaScript');
+ check(await plainPage.locator('#gallery .meme-card:visible').count()===193,'Complete archive works without JavaScript');
  await plainPage.goto(base+'158-01/');check(await plainPage.locator('h1').isVisible(),'Direct detail works without JavaScript');await plainPage.locator('.transcription summary').click();check(await plainPage.locator('#transcript').isVisible(),'Native transcription works without JavaScript');
  check(errors.length===0,'No uncaught browser errors');await plain.close();await context.close();
  fs.writeFileSync(path.join(output,'results.json'),JSON.stringify({status:'passed',checks,results,limitations:['Automated accessibility checks are not a complete human audit.']},null,2));console.log(`PASS: ${checks} meme-archive checks`);
