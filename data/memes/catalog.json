@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "cutoffIssue": 165,
-  "cutoffDate": "2026-11-25",
-  "compiledDate": "2026-11-26",
+  "cutoffIssue": 167,
+  "cutoffDate": "2026-12-09",
+  "compiledDate": "2026-12-09",
   "items": [
     {
       "id": "001-01",
@@ -3985,6 +3985,27 @@
       "context": "El número plantea cómo deberían prepararse las instituciones ante distintos escenarios de desarrollo de la inteligencia artificial. Esta rueda de prensa ficticia satiriza la lentitud de una respuesta basada en constituir comisiones; los plazos y las declaraciones son parte del chiste, no una predicción ni una declaración real.",
       "alt": "Una rueda de prensa ficticia muestra a una portavoz ante periodistas. Le preguntan por la posible llegada de la superinteligencia en 2029 y 2027; ella responde con la creación urgente de una comisión.",
       "transcript": "Meme de la semana en estrategIA\nGOBIERNO DE ESPAÑA\nPLAN NACIONAL DE IA 2027-2031\n¿Qué harán si llega la superinteligencia en 2029?\nTenemos previsto crear una comisión para estudiar la posibilidad de elaborar un plan.\n¿Y si llega en 2027?\nEntonces convocaremos la comisión con carácter urgente.\nPRESIDENCIA DEL GOBIERNO",
+      "tags": [
+        "politica",
+        "regulacion"
+      ],
+      "credit": ""
+    },
+    {
+      "id": "167-01",
+      "issue": 167,
+      "order": 1,
+      "date": "2026-12-09",
+      "issueTitle": "estrategIA #167 — Criptografía en tiempos de IA: la prisa, el secreto y los contratos",
+      "issueUrl": "https://estrategiabyaleph.substack.com/p/estrategia-167-criptografia-en-tiempos",
+      "originalUrl": "https://substack-post-media.s3.amazonaws.com/public/images/fdffe3bd-8964-4b1d-a186-7cdf8ce86d0c_1254x1254.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "54f8eae9023da512fd2892d2c66729841a382a93bb60b1eccd6c95013bccc943",
+      "title": "Once años de garantía",
+      "context": "En la viñeta, un ayuntamiento compra 50.000 contadores de agua para doce años. Al cabo de uno, la garantía sigue en vigor, pero el sistema de seguridad ya no admite actualizaciones. El artículo propone dejar por escrito en el contrato si se podrá cambiar a distancia el método de firma digital de los contadores y quién pagará por hacerlo.",
+      "alt": "En 2027, un alcalde presenta ante la prensa una hilera de contadores de agua inteligentes. En 2028, la jefa de Sistemas Municipales le muestra una alerta de seguridad en una pantalla.",
+      "transcript": "2027\nContadores Inteligentes de Agua\nAyuntamiento\n¡50.000 contadores de última generación! ¡Una inversión para los próximos doce años!\n2028\nJefa de Sistemas Municipales\nSistema OBSOLETO\nLa IA ha dejado obsoleto su sistema de seguridad.\n¿Podemos actualizarlo?\nNo. Pero todavía les quedan once años de garantía.",
       "tags": [
         "politica",
         "regulacion"
