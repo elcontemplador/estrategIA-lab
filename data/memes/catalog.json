@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "cutoffIssue": 167,
-  "cutoffDate": "2026-12-09",
-  "compiledDate": "2026-12-09",
+  "cutoffIssue": 169,
+  "cutoffDate": "2026-12-23",
+  "compiledDate": "2026-12-23",
   "items": [
     {
       "id": "001-01",
@@ -4030,6 +4030,48 @@
       "tags": [
         "politica",
         "regulacion"
+      ],
+      "credit": ""
+    },
+    {
+      "id": "168-01",
+      "issue": 168,
+      "order": 1,
+      "date": "2026-12-16",
+      "issueTitle": "estrategIA #168 — Quince personas y un millón de euros: el año en que la IA disparó la (mi) productividad",
+      "issueUrl": "https://estrategiabyaleph.substack.com/p/estrategia-168-quince-personas-y",
+      "originalUrl": "https://substack-post-media.s3.amazonaws.com/public/images/6303afd1-5f75-4126-a2e6-a7575b9ff432_1254x1254.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9327c78a2e691fae07d1d90c8d008c4f6452ded313f657ba7f2e89c2ee004589",
+      "title": "Fernando Pro",
+      "context": "En el artículo, Fernando Nieto calcula el trabajo equivalente que ha realizado con IA durante 2026 y describe la sobrecarga de coordinar a varios agentes. La viñeta invierte la situación habitual de los límites de uso: los agentes deben esperar a que su colaborador humano descanse.",
+      "alt": "En una oficina nocturna, Fernando se ha quedado dormido sobre el escritorio y varios robots esperan a que despierte. Un aviso anuncia el límite de uso de Fernando; un robot pregunta por una versión Pro.",
+      "transcript": "Has alcanzado el límite de uso de Fernando. Podrás volver a utilizarlo mañana a las 9:00.\n¿Y cuánto cuesta Fernando Pro?",
+      "tags": [
+        "trabajo",
+        "usar-ia"
+      ],
+      "credit": ""
+    },
+    {
+      "id": "169-01",
+      "issue": 169,
+      "order": 1,
+      "date": "2026-12-23",
+      "issueTitle": "estrategIA #169 — ¿Y si llegamos a tiempo? La revolución científica de la inteligencia artificial",
+      "issueUrl": "https://estrategiabyaleph.substack.com/p/estrategia-169-y-si-llegamos-a-tiempo",
+      "originalUrl": "https://substack-post-media.s3.amazonaws.com/public/images/bd7562a9-e3e6-49fc-8e5c-5baf167f2d6d_1254x1254.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "11171fa45a1d64f30048afe69986708430339981baaf412fc7f817e4dc0ffc70",
+      "title": "¿Estás segura?",
+      "context": "El número analiza el papel de la IA en la aceleración de los descubrimientos científicos y la posibilidad de que más personas participen en la investigación. En esta escena satírica, un premiado atribuye su aportación a una sola pregunta que hizo a la IA.",
+      "alt": "En dos imágenes de una gala de premios, una periodista entrevista a un hombre que sostiene una medalla. En la segunda, el premiado responde con una sonrisa y una frase muy breve.",
+      "transcript": "Si la IA hizo el descubrimiento, ¿cuál fue su aportación?\nYo le puse «¿Estás segura?».",
+      "tags": [
+        "usar-ia",
+        "trabajo"
       ],
       "credit": ""
     }
