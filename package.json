@@ -2,7 +2,7 @@
   "name": "estrategia-lab-site-checks",
   "private": true,
   "scripts": {
-    "test": "node tests/browser.cjs"
+    "test": "node tests/browser.cjs && node tests/entre_lineas.cjs --all"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
