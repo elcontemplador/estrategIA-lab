@@ -27,6 +27,8 @@ fuente activa. No se deben copiar cambios directamente a esa rama.
 
 ## Proyectos enlazados
 
+- [Entre líneas](docs/entre-lineas/index.html) permite explorar extractos de estrategIA, comparar noticias, seguir temas por año y guardar un cuaderno local. Los archivos anuales se regeneran en el entorno editorial a partir de ediciones publicadas. Al actualizar, comprobar fechas, enlaces, secciones y la secuencia completa con `node tests/entre_lineas.cjs`. Las consultas y las notas no se envían a ningún servidor.
+
 - [¿Quién gobierna la IA en Europa?](docs/atlas-ia-ue/index.html) permite comparar los 27 Estados de la UE a partir de fuentes oficiales. Incluye el [mapa en PNG](docs/atlas-ia-ue/Mapa_gobernanza_IA_UE27.png).
 
 - [La legislatura de la inteligencia artificial](docs/legislatura-ia/index.html) reúne los cinco principios del número 165, la infografía original y preguntas para hacer balance de las decisiones de gobierno.

@@ -4,11 +4,12 @@
     "previous": {"date": "2026-10-01", "count": 8, "scope": "fichas y enlaces"}
   },
   "routes": [
-    {"id": "entender", "label": "Entender", "description": "Aclara conceptos, reconoce relatos y pon a prueba lo aprendido.", "projects": ["guia-ia", "archivo-memes", "reto-estrategia"]},
+    {"id": "entender", "label": "Entender", "description": "Aclara conceptos, reconoce relatos y pon a prueba lo aprendido.", "projects": ["entre-lineas", "guia-ia", "archivo-memes", "reto-estrategia"]},
     {"id": "decidir", "label": "Decidir", "description": "Compara alternativas y discute sus consecuencias para las instituciones.", "projects": ["atlas-ia-ue", "legislatura-ia", "entre-programas", "renta-basica", "ribera-del-molino", "agora-2032"]},
     {"id": "construir", "label": "Construir", "description": "Explora procesos de desarrollo y los límites de una herramienta creada con IA.", "projects": ["analizador-discursos", "app-estoica"]}
   ],
   "changelog": [
+    {"date": "2026-12-27", "text": "Entre líneas permite buscar antecedentes en estrategIA, seguir un tema a lo largo de los años y guardar extractos con sus fuentes.", "project": "entre-lineas"},
     {"date": "2026-12-23", "text": "Dos nuevas viñetas: los límites de uso de Fernando y la aportación humana a un descubrimiento de la IA.", "project": "archivo-memes"},
     {"date": "2026-12-09", "text": "El meme del número 167 plantea qué cubre la garantía de los contadores de agua cuando su sistema de seguridad queda obsoleto.", "project": "archivo-memes"},
     {"date": "2026-12-09", "text": "Se incorpora al archivo «El organigrama perfecto», la viñeta del número 166 sobre los ministerios de IA y la falta de ingenieros.", "project": "archivo-memes"},
@@ -27,6 +28,17 @@
     {"date": "2026-10-01", "text": "Recuperación del contexto y el propósito del LAB, presentación del archivo de artículos en inglés como proyecto, fichas con vistas previas y acciones directas, regreso de Ágora 2032 al catálogo y mejoras de lectura y navegación en móvil."}
   ],
   "projects": [
+    {
+      "id": "entre-lineas",
+      "title": "Entre líneas",
+      "type": "archivo",
+      "audiences": ["docencia", "administracion", "comunicacion", "consultoria"],
+      "usage": {
+        "objective": "Contrastar una noticia sobre IA con dos ediciones anteriores y distinguir las previsiones de los hechos observados.",
+        "duration": "15 minutos",
+        "questions": ["¿Qué se esperaba que ocurriera y en qué plazo?", "¿Qué pruebas aporta la edición posterior y qué queda por comprobar?"]
+      }
+    },
     {
       "id": "atlas-ia-ue",
       "title": "¿Quién gobierna la IA en Europa?",

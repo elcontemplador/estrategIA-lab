@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre líneas · La memoria de estrategIA | estrategIA lab</title>
+<meta name="description" content="Busca en el archivo de estrategIA, contrasta una noticia con sus antecedentes y sigue la evolución del debate sobre inteligencia artificial, política y gobierno.">
+<link rel="canonical" href="https://elcontemplador.github.io/estrategIA-lab/entre-lineas/">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="memoria.css">
+<!-- datos -->
+<script defer src="2023.js"></script>
+<script defer src="2024.js"></script>
+<script defer src="2025.js"></script>
+<script defer src="2026.js"></script>
+<!-- fin datos -->
+<script defer src="memoria.js"></script>
+</head>
+<body>
+<a class="skip" href="#consulta">Saltar a la búsqueda</a>
+<header><div class="wrap top">
+<a class="brand" href="../">estrategIA <span>lab</span></a>
+<nav aria-label="Enlaces del laboratorio"><a href="../#proyectos">Proyectos</a><a href="https://estrategiabyaleph.substack.com/">Newsletter ↗</a></nav>
+<button id="book"><svg aria-hidden="true" viewBox="0 0 16 20" width="13" height="17"><path d="M2 1h12v17l-6-4-6 4Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg> Cuaderno <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="name">
+<div><p class="eyebrow">La memoria de estrategIA</p>
+<h1 id="name">Entre <em>líneas</em></h1>
+<p class="intro">¿Cuándo empezamos a hablar de un tema? Vuelve a las primeras menciones y descubre qué cambió después.</p>
+<p id="scope"></p></div>
+<img src="paginas.svg" alt="" width="620" height="322">
+</section>
+<noscript>Activa JavaScript para explorar los extractos o consulta el <a href="https://estrategiabyaleph.substack.com/archive">archivo de la newsletter</a>.</noscript>
+<section id="consulta" aria-label="Consulta del archivo">
+<nav id="modes" aria-label="Formas de explorar el archivo">
+<button data-mode="search" aria-pressed="true">Explorar</button>
+<button data-mode="compare">Esto ya lo contamos</button>
+<button data-mode="timeline">Evolución</button>
+<button data-mode="history">Hace un año</button>
+</nav>
+<div id="query">
+<form id="search" role="search">
+<label for="q" class="sr">Tema, nombre o número de edición</label>
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+<input type="search" id="q" maxlength="160" placeholder="Tema, nombre o número…" autocomplete="off">
+<button class="solid">Buscar</button>
+</form>
+<form id="compare" hidden>
+<label for="draft">Pega un titular o un fragmento y busca antecedentes en la newsletter.</label>
+<textarea id="draft" maxlength="12000" rows="3" placeholder="Escribe aquí la noticia que quieres contrastar…"></textarea>
+<div class="row"><small>El texto se compara en tu navegador. No se envía ni se guarda.</small><button type="button" id="erase">Borrar</button><button class="solid">Buscar antecedentes</button></div>
+</form>
+<div id="examples" class="row"></div>
+</div>
+<div id="history" hidden><label for="ref">¿Qué decíamos por estas fechas?</label> <input type="date" id="ref"></div>
+</section>
+<div id="warning" role="alert" hidden></div>
+<div id="workspace">
+<div>
+<div id="toolbar" class="row"><h2 id="heading" tabindex="-1">Últimas ediciones</h2>
+<select id="section" aria-label="Sección o tipo de extracto"><option value="">Todas las secciones</option><option value="0">Artículo y editorial</option><option value="1">Actualidad</option><option value="2">IA en acción</option><option value="forecast">Previsiones por revisar</option></select>
+<select id="year" aria-label="Año"><option value="">Todos los años</option></select>
+<button id="reset">Limpiar</button></div>
+<p role="status" id="status"></p>
+<div id="results"></div>
+</div>
+<aside aria-label="Otras lecturas" id="related"></aside>
+</div>
+</main>
+<footer><div class="wrap"><details id="metodo"><summary>Cómo se ha preparado el archivo</summary>
+<p>Partimos de las ediciones publicadas de estrategIA. Seleccionamos extractos breves del texto y de los titulares, sin imágenes ni enlaces intermedios. Los puntos suspensivos indican un recorte. Para citar un pasaje o comprobar sus matices, consulta siempre la edición original.</p>
+<p>El buscador da más peso a los términos poco frecuentes. La comparación busca coincidencias de vocabulario. Una coincidencia puede sugerir un antecedente, pero no demuestra que dos noticias se refieran al mismo hecho. La evolución cuenta ediciones de esta selección y puede omitir menciones. Las secciones se asignan a partir de los encabezados.</p>
+<p>El filtro «Previsiones por revisar» busca expresiones de futuro junto a un año posterior al de publicación. Puede incluir objetivos o hipótesis. No evalúa si se han cumplido.</p>
+<p>Solo se guardan en este navegador tus notas y los extractos que eliges. Puedes descargarlos y borrarlos desde el cuaderno. No necesitas una cuenta ni se hacen consultas a servicios de inteligencia artificial.</p></details>
+<div class="row"><a class="brand" href="../">estrategIA <span>lab</span></a><a href="https://estrategiabyaleph.substack.com/subscribe">Recibir la newsletter ↗</a></div>
+</div></footer>
+<div id="toast" role="status"></div>
+</body></html>
