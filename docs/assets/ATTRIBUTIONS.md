@@ -13,7 +13,7 @@ este catálogo no cambia las condiciones de reutilización de los proyectos orig
 | `reto-preview.webp` | Captura de [El reto estrategIA](https://elcontemplador.github.io/reto-estrategia-ia/), 1 de octubre de 2026. | El proyecto no declara una licencia general del conjunto y conserva sus atribuciones de terceros. La vista previa no amplía esos permisos. |
 | `historias-preview.webp`, `guia-preview.webp`, `agora-preview.webp` | Capturas de los recursos de este LAB, 1 de octubre de 2026. | CC BY-NC 4.0, con sus atribuciones y derechos de terceros. |
 | `ribera-preview.webp` | Variante reducida de `ribera-del-molino.jpg`, ya presente en el LAB. | Conserva los derechos del activo original; no otorga una licencia al sitio externo de la demo. |
-| `aleph-mark.webp`, `aleph-mark-white.webp` | Variantes reducidas de los logos ALEPH ya presentes. | Conservan los derechos y la identidad de los originales. |
+| `aleph-mark.webp`, `aleph-mark-white.webp` | Versiones para la web de los sellos oficiales de ALEPH, granate y blanco, con fondo transparente. | Conservan los derechos y la identidad de los originales. |
 | `estrategia-social.jpg` | Variante reducida, sin recorte, de `estrategia-hero.png`. | Conserva las condiciones del activo original. |
 
 Las imágenes originales se conservan en el repositorio. No se ha modificado ninguna
