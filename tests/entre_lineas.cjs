@@ -44,6 +44,10 @@ async function checkBrowser(engine){
    await query(b);assert.deepEqual(await results(),list);
  }
  await query('número 68');assert.deepEqual(await results(),['68']);
+ await query('#170');assert.deepEqual(await results(),['170']);
+ assert.equal(await first('article time').getAttribute('datetime'),'2026-12-30');
+ assert.equal(await first('article h3 a').getAttribute('href'),'https://estrategiabyaleph.substack.com/p/estrategia-170-feliz-2027-el-anuario');
+ assert.equal(await p.locator('article a[href*="memes/"]').count(),0);
  await query('estrategIA #169');assert.deepEqual(await results(),['169']);
  await p.click('article summary');await p.waitForSelector('article blockquote');
  assert.equal(await p.locator('article [data-save]').count(),await p.evaluate(()=>ediciones.find(d=>d.n===169).rows.length));

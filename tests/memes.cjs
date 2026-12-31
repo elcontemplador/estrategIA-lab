@@ -72,9 +72,13 @@ async function main(){
  check(await page.locator('#gallery .meme-card:visible').getAttribute('data-id')==='167-01','New issue 167 is searchable');
  await page.locator('#query').fill('#166');await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='1 meme encontrado'&&!document.querySelector('#meme-166-01').hidden);
  check(await page.locator('#gallery .meme-card:visible').getAttribute('data-id')==='166-01','Backfilled issue 166 is searchable');
- check(catalog.cutoffIssue===169&&catalog.cutoffDate==='2026-12-23','Archive cutoff matches publication of issue 169');
- check(await page.locator('.scope-label').innerText()==='Números 1–169 · Imágenes completas, sin recortes','Visible issue range updated');
- check((await page.locator('#sobre-el-archivo').innerText()).includes('23 de diciembre de 2026'),'Visible cutoff date updated');
+ check(catalog.specialIssues.some(x=>x.issue===170)&&!catalog.items.some(x=>x.issue===170),'Issue 170 is a greeting without a meme');
+ await page.locator('#sobre-el-archivo summary').click();
+ check((await page.locator('#sobre-el-archivo').innerText()).includes('117, 118 y 170'),'Issue 170 is listed among the specials');
+ await page.locator('#sobre-el-archivo summary').click();
+ check(catalog.cutoffIssue===170&&catalog.cutoffDate==='2026-12-30','Archive cutoff matches publication of issue 170');
+ check(await page.locator('.scope-label').innerText()==='Números 1–170 · Imágenes completas, sin recortes','Visible issue range updated');
+ check((await page.locator('#sobre-el-archivo').innerText()).includes('30 de diciembre de 2026'),'Visible cutoff date updated');
  check((await page.locator('#sobre-el-archivo').innerText()).includes('195 piezas de 165 números'),'Archive reports represented issues accurately');
  await page.locator('#query').fill('estrategIA 2');await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='2 memes encontrados');
  check(await page.locator('#gallery .meme-card:visible').count()===2,'Multiple memes in one issue');
